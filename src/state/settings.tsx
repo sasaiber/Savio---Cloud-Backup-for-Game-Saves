@@ -322,16 +322,19 @@ export interface StorageStatusInfo {
   warning?: string;
 }
 
-export function getStorageStatus(settings: Settings): StorageStatusInfo {
+export function getStorageStatus(settings: Settings, t?: (key: string, vars?: any) => string): StorageStatusInfo {
   const target = settings.backupTargetType || "gdrive";
+  const tr = (k: string, fb: string, vars?: any) => (t ? t(k, vars) : fb);
+
   switch (target) {
     case "gdrive": {
+      const connectedStr = tr("clouds.statusConnected", "Connected");
       if (settings.gdriveAuth?.connected) {
         return {
           configured: true,
           targetType: "gdrive",
           title: "Google Drive",
-          detail: settings.gdriveAuth.email ? `Google Drive (${settings.gdriveAuth.email})` : "Google Drive (подключен)",
+          detail: settings.gdriveAuth.email ? `Google Drive (${settings.gdriveAuth.email})` : `Google Drive (${connectedStr})`,
         };
       }
       if (settings.gdrivePath && settings.gdrivePath.trim().length > 3) {
@@ -347,16 +350,17 @@ export function getStorageStatus(settings: Settings): StorageStatusInfo {
         targetType: "gdrive",
         title: "Google Drive",
         detail: "Google Drive",
-        warning: "Аккаунт Google Drive не подключен",
+        warning: tr("clouds.warningGdriveNotConnected", "Google Drive account is not connected"),
       };
     }
     case "mega": {
+      const connectedStr = tr("clouds.statusConnected", "Connected");
       if (settings.megaAuth?.connected && settings.megaAuth?.obscuredPass) {
         return {
           configured: true,
           targetType: "mega",
           title: "MEGA Cloud",
-          detail: settings.megaAuth.email ? `MEGA (${settings.megaAuth.email})` : "MEGA (подключен)",
+          detail: settings.megaAuth.email ? `MEGA (${settings.megaAuth.email})` : `MEGA (${connectedStr})`,
         };
       }
       if (settings.megaPath && settings.megaPath.trim().length > 3) {
@@ -372,25 +376,26 @@ export function getStorageStatus(settings: Settings): StorageStatusInfo {
         targetType: "mega",
         title: "MEGA Cloud",
         detail: "MEGA Cloud",
-        warning: "Аккаунт MEGA не подключен (требуется вход)",
+        warning: tr("clouds.warningMegaNotConnected", "MEGA account is not connected (login required)"),
       };
     }
     case "local": {
       const p = (settings.localBackupPath || "").trim();
+      const localTitle = tr("clouds.cardLocalTitle", "Local / External Drive");
       if (p.length >= 3) {
         return {
           configured: true,
           targetType: "local",
-          title: "Локальная папка",
+          title: localTitle,
           detail: p,
         };
       }
       return {
         configured: false,
         targetType: "local",
-        title: "Локальная папка",
-        detail: "Не указана",
-        warning: "Папка для бэкапов не выбрана",
+        title: localTitle,
+        detail: tr("clouds.notSpecified", "Not specified"),
+        warning: tr("clouds.warningLocalNotSelected", "Backup folder is not selected"),
       };
     }
     case "webdav": {
@@ -406,8 +411,8 @@ export function getStorageStatus(settings: Settings): StorageStatusInfo {
         configured: false,
         targetType: "webdav",
         title: "WebDAV",
-        detail: "Не настроен",
-        warning: "WebDAV сервер не настроен",
+        detail: tr("clouds.notConfigured", "Not configured"),
+        warning: tr("clouds.warningWebdavNotConfigured", "WebDAV server is not configured"),
       };
     }
     case "asus": {
@@ -423,8 +428,8 @@ export function getStorageStatus(settings: Settings): StorageStatusInfo {
         configured: false,
         targetType: "asus",
         title: "ASUS Router SMB",
-        detail: "Не настроен",
-        warning: "Параметры роутера ASUS не указаны",
+        detail: tr("clouds.notConfigured", "Not configured"),
+        warning: tr("clouds.warningAsusNotConfigured", "ASUS router parameters are not specified"),
       };
     }
     case "nas": {
@@ -440,18 +445,17 @@ export function getStorageStatus(settings: Settings): StorageStatusInfo {
         configured: false,
         targetType: "nas",
         title: "NAS / SMB",
-        detail: "Не указан",
-        warning: "Путь к сетевой папке NAS не указан",
+        detail: tr("clouds.notSpecified", "Not specified"),
+        warning: tr("clouds.warningNasNotConfigured", "NAS network folder path is not specified"),
       };
     }
     default:
       return {
         configured: false,
         targetType: "local",
-        title: "Хранилище",
+        title: tr("common.storage", "Storage"),
         detail: "",
-        warning: "Хранилище не выбрано",
+        warning: tr("clouds.warningStorageNotSelected", "Storage is not selected"),
       };
   }
 }
-

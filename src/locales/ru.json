@@ -33,7 +33,11 @@
     "skipForNow": "Настроить позже в разделе «Облака»",
     "next": "Далее",
     "back": "Назад",
-    "start": "Поехали"
+    "start": "Поехали",
+    "connecting": "Вход...",
+    "megaDesc": "20 ГБ шифрованного облака",
+    "asusNasTitle": "Роутер ASUS / NAS",
+    "networkSmbDesc": "Сетевая SMB папка"
   },
   "library": {
     "title": "Библиотека",
@@ -222,7 +226,23 @@
     "megaConnectedSuccess": "Аккаунт MEGA успешно подключен!",
     "gdriveConnectedMsg": "Подключение к Google Drive активно ({email})",
     "megaConnectedMsg": "Аккаунт MEGA подключен ({email})",
-    "noPathOrAuthMsg": "Путь не указан или аккаунт не подключен"
+    "noPathOrAuthMsg": "Путь не указан или аккаунт не подключен",
+    "routerSharesFound": "На роутере {ip} найдены папки: {shares}",
+    "hideGuide": "▲ Скрыть",
+    "showGuide": "▼ Инструкция",
+    "discoverSharesTooltip": "Опросить роутер и найти имена доступных общих папок",
+    "findSharesButton": "Найти",
+    "foundOnRouter": "Найдено на роутере:",
+    "useDefaultSavesShare": "💡 Использовать папку «SAVES» с роутера (рекомендовано)",
+    "statusConnected": "Подключен",
+    "warningGdriveNotConnected": "Аккаунт Google Drive не подключен",
+    "warningMegaNotConnected": "Аккаунт MEGA не подключен (требуется вход)",
+    "warningLocalNotSelected": "Папка для бэкапов не выбрана",
+    "warningWebdavNotConfigured": "WebDAV сервер не настроен",
+    "warningAsusNotConfigured": "Параметры роутера ASUS не указаны",
+    "warningNasNotConfigured": "Путь к сетевой папке NAS не указан",
+    "warningStorageNotSelected": "Хранилище не выбрано",
+    "notConfigured": "Не настроен"
   },
   "settings": {
     "title": "Настройки",
@@ -433,7 +453,15 @@
     "searchPlaceholder": "Поиск по названию или заметке...",
     "noSnapshotsFound": "Снимков по заданным критериям не найдено",
     "snapshotDeletedSuccess": "Снимок «{title}» удалён",
-    "deleteSnapshotError": "Ошибка удаления: {error}"
+    "deleteSnapshotError": "Ошибка удаления: {error}",
+    "autoExitSnapshot": "Снимок после закрытия игры",
+    "autoExitDesc": "Автоматическое сохранение при закрытии игры",
+    "periodicSnapshot": "Периодический снимок",
+    "periodicDesc": "Синхронизация по расписанию (каждые {interval} мин.)",
+    "preSwitchBackup": "Резервная копия перед переключением",
+    "preSwitchDesc": "Автоматический снимок основы, создан перед активацией другого сохранения",
+    "preCloudRestoreBackup": "Автобэкап перед восстановлением из облака",
+    "cloudSnapshot": "Облако: {file}"
   },
   "customGame": {
     "addTitle": "Добавить свою игру",

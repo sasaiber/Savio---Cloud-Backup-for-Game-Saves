@@ -594,8 +594,8 @@ pub fn restore_snapshot(
             game_name,
             None,
             target_dir,
-            &format!("Автосохранение перед переключением ({})", format_timestamp(now_secs())),
-            "Автоматический снимок безопасности, созданный перед активацией другого сохранения",
+            &format!("Pre-switch safety snapshot ({})", format_timestamp(now_secs())),
+            "Automatic safety snapshot created before activating another save",
             "autobackup",
         ) {
             safety_snap_id = Some(safety.id);
@@ -886,7 +886,7 @@ pub fn import_snapshot_from_path(
         if !p_title.trim().is_empty() {
             p_title.trim().to_string()
         } else {
-            format!("Импортированное сохранение ({})", format_timestamp(timestamp))
+            format!("Imported save ({})", format_timestamp(timestamp))
         }
     } else {
         // Try to parse tag from file name like "..._[Tag].zip"
@@ -895,10 +895,10 @@ pub fn import_snapshot_from_path(
             if !tag_start.trim().is_empty() {
                 tag_start.trim().to_string()
             } else {
-                format!("Импортированное сохранение ({})", format_timestamp(timestamp))
+                format!("Imported save ({})", format_timestamp(timestamp))
             }
         } else {
-            format!("Импортированное сохранение ({})", format_timestamp(timestamp))
+            format!("Imported save ({})", format_timestamp(timestamp))
         }
     };
 
@@ -907,7 +907,7 @@ pub fn import_snapshot_from_path(
     } else if let Some(p_note) = passport_meta.as_ref().and_then(|p| p.get("note")).and_then(|n| n.as_str()) {
         p_note.trim().to_string()
     } else {
-        format!("Импортировано из: {}", Path::new(src_path).file_name().and_then(|n| n.to_str()).unwrap_or(src_path))
+        format!("Imported from: {}", Path::new(src_path).file_name().and_then(|n| n.to_str()).unwrap_or(src_path))
     };
 
     let passport_folder = passport_meta.as_ref().and_then(|p| p.get("save_folder_name")).and_then(|f| f.as_str()).map(|s| s.to_string());
@@ -2186,8 +2186,8 @@ pub fn restore_cloud_backup(
             game_name,
             store,
             target_dir,
-            "Автобэкап перед восстановлением из облака",
-            &format!("Создан перед загрузкой копии «{}»", file_name),
+            "Pre-cloud restore backup",
+            &format!("Created before downloading copy «{}»", file_name),
             "autobackup",
         ) {
             safety_snap_id = Some(s.id);
@@ -2200,8 +2200,8 @@ pub fn restore_cloud_backup(
         game_id,
         game_name,
         &temp_dl.to_string_lossy(),
-        &format!("Облако: {}", file_name),
-        &format!("Восстановлено из хранилища {}", target_type.to_uppercase()),
+        &format!("Cloud: {}", file_name),
+        &format!("Restored from storage {}", target_type.to_uppercase()),
     )?;
 
     // 3. Restore to target directory

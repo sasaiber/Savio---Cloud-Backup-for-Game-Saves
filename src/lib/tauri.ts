@@ -239,7 +239,7 @@ export const api = {
         return { accessible: false, writable: false, message: String(e) };
       }
     }
-    return { accessible: true, writable: true, message: "Браузерный режим (хранилище проверено)" };
+    return { accessible: true, writable: true, message: "Browser mode (storage verified)" };
   },
 
   pickFolder: async (): Promise<string | null> => {
@@ -422,7 +422,7 @@ export const api = {
     if (isTauri) {
       return await invoke<any>("test_mega_login", { email, pass });
     }
-    return { status: "success", email, obscuredPass: "mock", message: `Аккаунт MEGA (${email}) подключен!` };
+    return { status: "success", email, obscuredPass: "mock", message: `MEGA account (${email}) connected!` };
   },
 
   listCloudBackups: async (

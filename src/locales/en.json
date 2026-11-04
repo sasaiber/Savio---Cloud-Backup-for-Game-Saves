@@ -33,7 +33,11 @@
     "skipForNow": "Configure later in Clouds tab",
     "next": "Next",
     "back": "Back",
-    "start": "Let's go"
+    "start": "Let's go",
+    "connecting": "Signing in...",
+    "megaDesc": "20 GB encrypted cloud storage",
+    "asusNasTitle": "ASUS Router / NAS",
+    "networkSmbDesc": "Network SMB share"
   },
   "library": {
     "title": "Library",
@@ -222,7 +226,23 @@
     "megaConnectedSuccess": "MEGA account connected successfully!",
     "gdriveConnectedMsg": "Google Drive connection active ({email})",
     "megaConnectedMsg": "MEGA account connected ({email})",
-    "noPathOrAuthMsg": "Path not specified or account not connected"
+    "noPathOrAuthMsg": "Path not specified or account not connected",
+    "routerSharesFound": "Found shares on router {ip}: {shares}",
+    "hideGuide": "▲ Hide",
+    "showGuide": "▼ Instructions",
+    "discoverSharesTooltip": "Scan router to find available shared folders",
+    "findSharesButton": "Find",
+    "foundOnRouter": "Found on router:",
+    "useDefaultSavesShare": "💡 Use «SAVES» share from router (recommended)",
+    "statusConnected": "Connected",
+    "warningGdriveNotConnected": "Google Drive account is not connected",
+    "warningMegaNotConnected": "MEGA account is not connected (login required)",
+    "warningLocalNotSelected": "Backup folder is not selected",
+    "warningWebdavNotConfigured": "WebDAV server is not configured",
+    "warningAsusNotConfigured": "ASUS router parameters are not specified",
+    "warningNasNotConfigured": "NAS network folder path is not specified",
+    "warningStorageNotSelected": "Storage is not selected",
+    "notConfigured": "Not configured"
   },
   "settings": {
     "title": "Settings",
@@ -433,7 +453,15 @@
     "searchPlaceholder": "Search by title or note...",
     "noSnapshotsFound": "No snapshots match your filter",
     "snapshotDeletedSuccess": "Snapshot \"{title}\" deleted",
-    "deleteSnapshotError": "Error deleting snapshot: {error}"
+    "deleteSnapshotError": "Error deleting snapshot: {error}",
+    "autoExitSnapshot": "Snapshot after game exit",
+    "autoExitDesc": "Automatic save upon game exit",
+    "periodicSnapshot": "Periodic snapshot",
+    "periodicDesc": "Scheduled backup (every {interval} min)",
+    "preSwitchBackup": "Pre-switch backup",
+    "preSwitchDesc": "Automatic baseline snapshot created before activating another save",
+    "preCloudRestoreBackup": "Backup before cloud restore",
+    "cloudSnapshot": "Cloud: {file}"
   },
   "customGame": {
     "addTitle": "Add Custom Game",

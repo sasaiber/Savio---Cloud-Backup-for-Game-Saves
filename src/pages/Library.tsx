@@ -64,7 +64,7 @@ export interface LibraryProps {
 export function Library({ onNavigateTab }: LibraryProps = {}) {
   const { t } = useI18n();
   const { settings, update } = useSettings();
-  const storageStatus = getStorageStatus(settings);
+  const storageStatus = getStorageStatus(settings, t);
 
   const [search, setSearch] = useState("");
   const [selectedStore, setSelectedStore] = useState<string>("All");
@@ -334,14 +334,19 @@ export function Library({ onNavigateTab }: LibraryProps = {}) {
       if (syncingIdRef.current || syncingAllRef.current) return;
       try {
         const res = await api.checkRunningGames(queries);
-        setRunningGamesMap(res);
+        setRunningGamesMap((prev) => {
+          for (const k in res) {
+            if (prev[k]?.isRunning !== res[k]?.isRunning || prev[k]?.pid !== res[k]?.pid) return res;
+          }
+          return prev;
+        });
       } catch {
         /* ignore */
       }
     };
 
     runCheck();
-    const interval = setInterval(runCheck, 5000);
+    const interval = setInterval(runCheck, 8000);
     return () => clearInterval(interval);
   }, [gameIdsKey, settings.gameSyncConfigs]);
 
@@ -1303,6 +1308,8 @@ export function Library({ onNavigateTab }: LibraryProps = {}) {
                     : "1px solid var(--md-sys-color-outline-variant)",
                   gap: 14,
                   opacity: isHidden ? 0.85 : 1,
+                  contentVisibility: "auto",
+                  containIntrinsicSize: "320px 420px",
                 }}
               >
                 {/* Artwork Container with Store Badge & Hide Action */}

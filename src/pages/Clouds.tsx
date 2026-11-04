@@ -233,7 +233,7 @@ export const Clouds = memo(function Clouds() {
           asus: {
             accessible: true,
             writable: true,
-            message: `На роутере ${ip} найдены папки: ${shares.join(", ")}`,
+            message: t("clouds.routerSharesFound", { ip, shares: shares.join(", ") }),
           },
         }));
       }
@@ -842,7 +842,7 @@ export const Clouds = memo(function Clouds() {
                           <span>{t("clouds.asusGuideTitle")}</span>
                         </div>
                         <span style={{ fontSize: 10, color: "var(--md-sys-color-on-surface-variant)" }}>
-                          {showAsusGuide ? "▲ Скрыть" : "▼ Инструкция"}
+                          {showAsusGuide ? t("clouds.hideGuide") : t("clouds.showGuide")}
                         </span>
                       </button>
                       {showAsusGuide && (
@@ -907,9 +907,9 @@ export const Clouds = memo(function Clouds() {
                             icon="search"
                             disabled={isDiscoveringShares}
                             onClick={handleDiscoverShares}
-                            title="Опросить роутер и найти имена доступных общих папок"
+                            title={t("clouds.discoverSharesTooltip")}
                           >
-                            {isDiscoveringShares ? "..." : "Найти"}
+                            {isDiscoveringShares ? "..." : t("clouds.findSharesButton")}
                           </Button>
                         </div>
                       </div>
@@ -918,7 +918,7 @@ export const Clouds = memo(function Clouds() {
                     {/* Discovered shares or quick suggestion chip */}
                     {discoveredShares.length > 0 && (
                       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", marginTop: -4 }}>
-                        <span style={{ fontSize: 11, color: "var(--md-sys-color-on-surface-variant)" }}>Найдено на роутере:</span>
+                        <span style={{ fontSize: 11, color: "var(--md-sys-color-on-surface-variant)" }}>{t("clouds.foundOnRouter")}</span>
                         {discoveredShares.map((s) => (
                           <button
                             key={s}
@@ -956,7 +956,7 @@ export const Clouds = memo(function Clouds() {
                           marginTop: -4,
                         }}
                       >
-                        💡 Использовать папку «SAVES» с роутера (рекомендовано)
+                        {t("clouds.useDefaultSavesShare")}
                       </button>
                     )}
 

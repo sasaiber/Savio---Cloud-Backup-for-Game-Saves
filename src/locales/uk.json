@@ -33,7 +33,11 @@
     "skipForNow": "Налаштувати пізніше у розділі «Хмари»",
     "next": "Далі",
     "back": "Назад",
-    "start": "Почнімо"
+    "start": "Почнімо",
+    "connecting": "Вхід...",
+    "megaDesc": "20 ГБ зашифрованого хмарного сховища",
+    "asusNasTitle": "Роутер ASUS / NAS",
+    "networkSmbDesc": "Мережева папка SMB"
   },
   "library": {
     "title": "Бібліотека",
@@ -222,7 +226,23 @@
     "megaConnectedSuccess": "Акаунт MEGA успішно підключено!",
     "gdriveConnectedMsg": "Підключення до Google Drive активне ({email})",
     "megaConnectedMsg": "Акаунт MEGA підключено ({email})",
-    "noPathOrAuthMsg": "Шлях не вказано або акаунт не підключено"
+    "noPathOrAuthMsg": "Шлях не вказано або акаунт не підключено",
+    "routerSharesFound": "На роутері {ip} знайдено папки: {shares}",
+    "hideGuide": "▲ Сховати",
+    "showGuide": "▼ Інструкція",
+    "discoverSharesTooltip": "Опитати роутер та знайти імена доступних спільних папок",
+    "findSharesButton": "Знайти",
+    "foundOnRouter": "Знайдено на роутері:",
+    "useDefaultSavesShare": "💡 Використовувати папку «SAVES» з роутера (рекомендовано)",
+    "statusConnected": "Підключено",
+    "warningGdriveNotConnected": "Обліковий запис Google Drive не підключено",
+    "warningMegaNotConnected": "Обліковий запис MEGA не підключено (потрібен вхід)",
+    "warningLocalNotSelected": "Папку для резервних копій не вибрано",
+    "warningWebdavNotConfigured": "WebDAV сервер не налаштовано",
+    "warningAsusNotConfigured": "Параметри роутера ASUS не вказано",
+    "warningNasNotConfigured": "Шлях до мережевої папки NAS не вказано",
+    "warningStorageNotSelected": "Сховище не вибрано",
+    "notConfigured": "Не налаштовано"
   },
   "settings": {
     "title": "Налаштування",
@@ -433,7 +453,15 @@
     "searchPlaceholder": "Пошук за назвою або приміткою...",
     "noSnapshotsFound": "Знімків за вказаними критеріями не знайдено",
     "snapshotDeletedSuccess": "Знімок «{title}» видалено",
-    "deleteSnapshotError": "Помилка видалення: {error}"
+    "deleteSnapshotError": "Помилка видалення: {error}",
+    "autoExitSnapshot": "Знімок після закриття гри",
+    "autoExitDesc": "Автоматичне збереження під час закриття гри",
+    "periodicSnapshot": "Періодичний знімок",
+    "periodicDesc": "Синхронізація за розкладом (кожні {interval} хв.)",
+    "preSwitchBackup": "Резервна копія перед перемиканням",
+    "preSwitchDesc": "Автоматичний знімок основи, створений перед активацією іншого збереження",
+    "preCloudRestoreBackup": "Автобек-ап перед відновленням з хмари",
+    "cloudSnapshot": "Хмара: {file}"
   },
   "customGame": {
     "addTitle": "Додати свою гру",

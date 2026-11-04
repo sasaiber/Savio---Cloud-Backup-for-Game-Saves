@@ -454,7 +454,7 @@ pub fn native_pick_folder(owner_hwnd: *mut c_void) -> Option<String> {
     unsafe {
         let _ = CoInitializeEx(std::ptr::null_mut(), 0x2); // COINIT_APARTMENTTHREADED (STA)
 
-        let title_w = wide("Выберите папку с сохранениями");
+        let title_w = wide("Select Save Folder");
         let mut display_name = [0u16; 260];
         let bi = BROWSEINFOW {
             hwndOwner: owner_hwnd,
@@ -492,7 +492,7 @@ pub fn native_pick_folder(owner_hwnd: *mut c_void) -> Option<String> {
 pub fn native_pick_file(owner_hwnd: *mut c_void, filter: Option<&str>) -> Option<String> {
     unsafe {
         let mut file_buf = [0u16; 1024];
-        let title_w = wide("Выберите файл");
+        let title_w = wide("Select File");
 
         let filter_w = if let Some(f) = filter {
             let pattern = f.split('|').nth(1).unwrap_or("*.*");
@@ -501,7 +501,7 @@ pub fn native_pick_file(owner_hwnd: *mut c_void, filter: Option<&str>) -> Option
             v.push(0);
             v.extend(pattern.encode_utf16());
             v.push(0);
-            v.extend("Все файлы (*.*)".encode_utf16());
+            v.extend("All Files (*.*)".encode_utf16());
             v.push(0);
             v.extend("*.*".encode_utf16());
             v.push(0);
@@ -509,11 +509,11 @@ pub fn native_pick_file(owner_hwnd: *mut c_void, filter: Option<&str>) -> Option
             v
         } else {
             let mut v = Vec::new();
-            v.extend("Исполняемые файлы (*.exe)".encode_utf16());
+            v.extend("Executable Files (*.exe)".encode_utf16());
             v.push(0);
             v.extend("*.exe".encode_utf16());
             v.push(0);
-            v.extend("Все файлы (*.*)".encode_utf16());
+            v.extend("All Files (*.*)".encode_utf16());
             v.push(0);
             v.extend("*.*".encode_utf16());
             v.push(0);

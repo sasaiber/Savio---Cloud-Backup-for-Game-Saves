@@ -33,7 +33,11 @@
     "skipForNow": "Skonfiguruj później w zakładce Chmury",
     "next": "Dalej",
     "back": "Wstecz",
-    "start": "Zaczynamy"
+    "start": "Zaczynamy",
+    "connecting": "Logowanie...",
+    "megaDesc": "20 GB szyfrowanej chmury",
+    "asusNasTitle": "Router ASUS / NAS",
+    "networkSmbDesc": "Sieciowy folder SMB"
   },
   "library": {
     "title": "Biblioteka",
@@ -222,7 +226,23 @@
     "megaConnectedSuccess": "Konto MEGA zostało pomyślnie połączone!",
     "gdriveConnectedMsg": "Połączenie z Dyskiem Google jest aktywne ({email})",
     "megaConnectedMsg": "Konto MEGA jest połączone ({email})",
-    "noPathOrAuthMsg": "Ścieżka nie została podana lub konto nie jest połączone"
+    "noPathOrAuthMsg": "Ścieżka nie została podana lub konto nie jest połączone",
+    "routerSharesFound": "Znaleziono udziały na routerze {ip}: {shares}",
+    "hideGuide": "▲ Ukryj",
+    "showGuide": "▼ Instrukcja",
+    "discoverSharesTooltip": "Przeszukaj router, aby znaleźć dostępne udziały",
+    "findSharesButton": "Znajdź",
+    "foundOnRouter": "Znaleziono na routerze:",
+    "useDefaultSavesShare": "💡 Użyj folderu «SAVES» z routera (zalecane)",
+    "statusConnected": "Połączono",
+    "warningGdriveNotConnected": "Konto Google Drive nie jest połączone",
+    "warningMegaNotConnected": "Konto MEGA nie jest połączone (wymagane logowanie)",
+    "warningLocalNotSelected": "Folder kopii zapasowych nie został wybrany",
+    "warningWebdavNotConfigured": "Serwer WebDAV nie jest skonfigurowany",
+    "warningAsusNotConfigured": "Parametry routera ASUS nie zostały podane",
+    "warningNasNotConfigured": "Ścieżka do folderu sieciowego NAS nie została podana",
+    "warningStorageNotSelected": "Pamięć nie została wybrana",
+    "notConfigured": "Nie skonfigurowano"
   },
   "settings": {
     "title": "Ustawienia",
@@ -433,7 +453,15 @@
     "searchPlaceholder": "Szukaj po nazwie lub notatce...",
     "noSnapshotsFound": "Nie znaleziono migawek spełniających kryteria",
     "snapshotDeletedSuccess": "Migawka „{title}” została usunięta",
-    "deleteSnapshotError": "Błąd usuwania migawki: {error}"
+    "deleteSnapshotError": "Błąd usuwania migawki: {error}",
+    "autoExitSnapshot": "Migawka po wyjściu z gry",
+    "autoExitDesc": "Automatyczny zapis po zamknięciu gry",
+    "periodicSnapshot": "Okresowa migawka",
+    "periodicDesc": "Zaplanowana kopia (co {interval} min)",
+    "preSwitchBackup": "Kopia przed przełączeniem",
+    "preSwitchDesc": "Automatyczna migawka bazowa utworzona przed aktywacją innego zapisu",
+    "preCloudRestoreBackup": "Kopia przed przywróceniem z chmury",
+    "cloudSnapshot": "Chmura: {file}"
   },
   "customGame": {
     "addTitle": "Dodaj własną grę",

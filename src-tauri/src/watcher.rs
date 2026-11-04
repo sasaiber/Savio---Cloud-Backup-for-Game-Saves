@@ -1,6 +1,26 @@
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::{Arc, Mutex};
+use std::sync::{Arc, Mutex, RwLock};
+
+static EXE_DIR_CACHE: RwLock<Option<HashMap<String, Vec<String>>>> = RwLock::new(None);
+
+pub fn find_executables_cached(dir: &Path) -> Vec<String> {
+    let key = dir.to_string_lossy().to_lowercase();
+    if let Ok(guard) = EXE_DIR_CACHE.read() {
+        if let Some(map) = guard.as_ref() {
+            if let Some(exes) = map.get(&key) {
+                return exes.clone();
+            }
+        }
+    }
+
+    let found = find_executables_in_dir(dir, 2);
+    if let Ok(mut guard) = EXE_DIR_CACHE.write() {
+        let map = guard.get_or_insert_with(HashMap::new);
+        map.insert(key, found.clone());
+    }
+    found
+}
 use std::time::{SystemTime, UNIX_EPOCH};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Emitter, Manager};
@@ -225,7 +245,7 @@ pub fn match_game_process(
     if let Some(install_str) = &query.install_dir {
         let p = Path::new(install_str);
         if p.is_dir() {
-            let candidates = find_executables_in_dir(p, 2);
+            let candidates = find_executables_cached(p);
             for cand in candidates {
                 let lower = cand.to_lowercase();
                 if !is_generic_or_launcher_exe(&lower) {
@@ -427,7 +447,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                             "status": "skipped",
                                             "stage": "done",
                                             "cloudTarget": null,
-                                            "message": "Сохранения не изменились (актуально, как в Steam Cloud)",
+                                            "message": "Saves unchanged (up to date)",
                                             "timestamp": now,
                                         }),
                                     );
@@ -439,7 +459,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                             trigger: "exit".to_string(),
                                             success: true,
                                             cloud_target: None,
-                                            message: "Сохранения не изменились (актуально, как в Steam Cloud)".to_string(),
+                                            message: "Saves unchanged (up to date)".to_string(),
                                             timestamp: now,
                                         },
                                     );
@@ -452,13 +472,13 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                             "status": "syncing",
                                             "stage": "creating",
                                             "cloudTarget": null,
-                                            "message": format!("Создание автосохранения «{}»...", game.game_name),
+                                            "message": format!("Creating snapshot for «{}»...", game.game_name),
                                             "timestamp": now,
                                         }),
                                     );
 
                                     let time_label = chrono_like_now();
-                                    let snap_title = format!("Автоснимок после закрытия игры ({})", time_label);
+                                    let snap_title = format!("Snapshot after exiting game ({})", time_label);
                                     let snap_res = snapshots::create_snapshot(
                                         &paths.data_dir,
                                         &game.game_id,
@@ -466,7 +486,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                         game.store.as_deref(),
                                         &game.save_path,
                                         &snap_title,
-                                        "Автоматическое сохранение при закрытии игры",
+                                        "Automatic save on game exit",
                                         "autobackup",
                                     );
 
@@ -492,7 +512,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                                         "status": "syncing",
                                                         "stage": "uploading",
                                                         "cloudTarget": target_type,
-                                                        "message": format!("Выгрузка автоснимка ({} файлов) в {}...", snap.file_count, target_type.to_uppercase()),
+                                                        "message": format!("Uploading snapshot ({} files) to {}...", snap.file_count, target_type.to_uppercase()),
                                                         "sizeBytes": snap.total_size_bytes,
                                                         "timestamp": now,
                                                     }),
@@ -508,7 +528,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                                     &settings_val,
                                                 ) {
                                                     Ok(msg) => cloud_msg = msg,
-                                                    Err(e) => cloud_msg = format!("Ошибка облака: {}", e),
+                                                    Err(e) => cloud_msg = format!("Cloud error: {}", e),
                                                 }
                                             }
                                         }
@@ -518,12 +538,12 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                         }
 
                                         let full_msg = if cloud_msg.is_empty() {
-                                            format!("Локальный снимок «{}» создан", snap.title)
+                                            format!("Local snapshot «{}» created", snap.title)
                                         } else {
-                                            format!("Снимок создан и выгружен: {}", cloud_msg)
+                                            format!("Snapshot created and uploaded: {}", cloud_msg)
                                         };
 
-                                        let is_err = cloud_msg.starts_with("Ошибка");
+                                        let is_err = cloud_msg.starts_with("Cloud error") || cloud_msg.starts_with("Error");
                                         let _ = app.emit(
                                             "savio://sync-progress",
                                             serde_json::json!({
@@ -560,7 +580,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                                 "status": "error",
                                                 "stage": "done",
                                                 "cloudTarget": null,
-                                                "message": format!("Ошибка автобэкапа: {}", e),
+                                                "message": format!("Auto-backup error: {}", e),
                                                 "timestamp": now,
                                             }),
                                         );
@@ -573,7 +593,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                                 trigger: "exit".to_string(),
                                                 success: false,
                                                 cloud_target: None,
-                                                message: format!("Ошибка автобэкапа: {}", e),
+                                                message: format!("Auto-backup error: {}", e),
                                                 timestamp: now,
                                             },
                                         );
@@ -607,7 +627,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                     }
                                 } else {
                                     let time_label = chrono_like_now();
-                                    let snap_title = format!("Периодический снимок ({})", time_label);
+                                    let snap_title = format!("Periodic snapshot ({})", time_label);
                                     let snap_res = snapshots::create_snapshot(
                                         &paths.data_dir,
                                         &game.game_id,
@@ -615,7 +635,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                         game.store.as_deref(),
                                         &game.save_path,
                                         &snap_title,
-                                        &format!("Синхронизация по расписанию (каждые {} мин.)", game.sync_interval_minutes),
+                                        &format!("Scheduled sync (every {} min)", game.sync_interval_minutes),
                                         "autobackup",
                                     );
 
@@ -642,7 +662,7 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                                 &settings_val,
                                             ) {
                                                 Ok(msg) => cloud_msg = msg,
-                                                Err(e) => cloud_msg = format!("Ошибка облака: {}", e),
+                                                Err(e) => cloud_msg = format!("Cloud error: {}", e),
                                             }
                                         }
                                     }
@@ -652,9 +672,9 @@ pub fn start_watcher_thread(app: AppHandle, watcher_state: Arc<WatcherState>) {
                                     }
 
                                     let full_msg = if cloud_msg.is_empty() {
-                                        format!("Периодический снимок сохранён")
+                                        "Periodic snapshot saved".to_string()
                                     } else {
-                                        format!("Периодический снимок выгружен: {}", cloud_msg)
+                                        format!("Periodic snapshot uploaded: {}", cloud_msg)
                                     };
 
                                     let _ = app.emit(

@@ -4,6 +4,26 @@ import { Icon } from "./Icon";
 import { useI18n } from "../i18n/I18nProvider";
 import type { SyncProgressPayload } from "../lib/tauri";
 
+
+function getLocalizedSyncMessage(payload: SyncProgressPayload, t: (key: string, vars?: any) => string): string {
+  if (payload.status === "skipped") {
+    return t("library.savesUpToDateToast", { game: payload.gameName });
+  }
+  if (payload.stage === "creating") {
+    return t("library.syncStatusPreparing", { game: payload.gameName });
+  }
+  if (payload.stage === "uploading") {
+    return t("library.syncStatusUploading", { target: payload.cloudTarget || t("common.cloud") });
+  }
+  if (payload.status === "success") {
+    return t("library.syncStatusSuccess", {
+      game: payload.gameName,
+      target: payload.cloudTarget || t("common.local"),
+    });
+  }
+  return payload.message;
+}
+
 function formatBytes(bytes?: number | null): string {
   if (!bytes || bytes === 0) return "";
   if (bytes > 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
@@ -157,7 +177,7 @@ export const LiveSyncNotifier = memo(function LiveSyncNotifier() {
                 }}
               >
                 <div style={{ fontWeight: 700 }}>{h.gameName}</div>
-                <div style={{ color: "var(--md-sys-color-on-surface-variant)", marginTop: 2 }}>{h.message}</div>
+                <div style={{ color: "var(--md-sys-color-on-surface-variant)", marginTop: 2 }}>{getLocalizedSyncMessage(h, t)}</div>
               </div>
             ))
           )}
@@ -287,7 +307,7 @@ export const LiveSyncNotifier = memo(function LiveSyncNotifier() {
               wordBreak: "break-word",
             }}
           >
-            {currentNotification.message}
+            {getLocalizedSyncMessage(currentNotification, t)}
             {currentNotification.sizeBytes ? ` (${formatBytes(currentNotification.sizeBytes)})` : ""}
           </div>
 

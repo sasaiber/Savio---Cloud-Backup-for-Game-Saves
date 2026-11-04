@@ -17,7 +17,7 @@ export function Onboarding({ onFinish }: { onFinish: () => void }) {
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [isConnectingGdrive, setIsConnectingGdrive] = useState(false);
 
-  const storageStatus = getStorageStatus(settings);
+  const storageStatus = getStorageStatus(settings, t);
   const isConfigured = storageStatus.configured;
 
   const handleNext = () => {
@@ -577,7 +577,7 @@ export function Onboarding({ onFinish }: { onFinish: () => void }) {
                           }
                         }}
                       >
-                        {isConnectingGdrive ? "Вход..." : t("onboarding.connectGdrive")}
+                        {isConnectingGdrive ? t("onboarding.connecting") : t("onboarding.connectGdrive")}
                       </Button>
                     )}
                   </div>
@@ -666,7 +666,7 @@ export function Onboarding({ onFinish }: { onFinish: () => void }) {
                       {settings.backupTargetType === "mega" && <Icon name="check_circle" size={16} color="#D9272E" />}
                     </div>
                     <div style={{ fontSize: 11, opacity: 0.75 }}>
-                      {settings.megaAuth?.connected ? `✓ ${settings.megaAuth.email}` : "20 ГБ шифрованного облака"}
+                      {settings.megaAuth?.connected ? `✓ ${settings.megaAuth.email}` : t("onboarding.megaDesc")}
                     </div>
                   </div>
 
@@ -690,13 +690,13 @@ export function Onboarding({ onFinish }: { onFinish: () => void }) {
                           <Icon name="router" size={18} />
                         </div>
                         <div>
-                          <div style={{ fontWeight: 800, fontSize: 14 }}>Роутер ASUS / NAS</div>
+                          <div style={{ fontWeight: 800, fontSize: 14 }}>{t("onboarding.asusNasTitle")}</div>
                         </div>
                       </div>
                       {(settings.backupTargetType === "asus" || settings.backupTargetType === "nas") && <Icon name="check_circle" size={16} color="#0284C7" />}
                     </div>
                     <div style={{ fontSize: 11, opacity: 0.75 }}>
-                      {settings.asusRouterIp ? `\\\\${settings.asusRouterIp}\\${settings.asusShareName}` : "Сетевой SMB диск"}
+                      {settings.asusRouterIp ? `\\\\${settings.asusRouterIp}\\${settings.asusShareName}` : t("onboarding.networkSmbDesc")}
                     </div>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Savio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "io.savio.desktop",
   "build": {
     "beforeDevCommand": "npm.cmd run dev",
@@ -29,7 +29,9 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": [
+      "nsis"
+    ],
     "publisher": "Savio contributors",
     "copyright": "GPL-3.0-or-later",
     "category": "Utility",

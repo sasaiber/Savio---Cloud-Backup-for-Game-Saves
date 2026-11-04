@@ -104,14 +104,14 @@ fn test_storage_target(path: String, username: Option<String>, password: Option<
                 return StorageTestResult {
                     accessible: true,
                     writable: true,
-                    message: "Папка успешно создана и доступна для сохранения".to_string(),
+                    message: "Folder created successfully and accessible for saving".to_string(),
                 };
             }
             Err(e) => {
                 return StorageTestResult {
                     accessible: false,
                     writable: false,
-                    message: format!("Путь недоступен: {}", e),
+                    message: format!("Path is not accessible: {}", e),
                 };
             }
         }
@@ -124,13 +124,13 @@ fn test_storage_target(path: String, username: Option<String>, password: Option<
             StorageTestResult {
                 accessible: true,
                 writable: true,
-                message: "Хранилище доступно и готово к резервному копированию".to_string(),
+                message: "Storage is accessible and ready for backups".to_string(),
             }
         }
         Err(e) => StorageTestResult {
             accessible: true,
             writable: false,
-            message: format!("Папка доступна только для чтения: {}", e),
+            message: format!("Folder is read-only: {}", e),
         },
     }
 }
@@ -598,12 +598,12 @@ fn main() {
                 watcher::start_watcher_thread(app.handle().clone(), watcher_state_clone);
 
                 // Setup system tray icon with context menu
-                let open_item = tauri::menu::MenuItem::with_id(app, "open", "Открыть Savio", true, None::<&str>)?;
-                let quit_item = tauri::menu::MenuItem::with_id(app, "quit", "Закрыть и остановить синхронизацию", true, None::<&str>)?;
+                let open_item = tauri::menu::MenuItem::with_id(app, "open", "Open Savio", true, None::<&str>)?;
+                let quit_item = tauri::menu::MenuItem::with_id(app, "quit", "Quit and stop sync", true, None::<&str>)?;
                 let menu = tauri::menu::Menu::with_items(app, &[&open_item, &quit_item])?;
 
                 let mut tray_builder = tauri::tray::TrayIconBuilder::new()
-                    .tooltip("Savio — Синхронизация сохранений активна")
+                    .tooltip("Savio — Save synchronization active")
                     .menu(&menu)
                     .show_menu_on_left_click(false)
                     .on_menu_event(|app, event| {

@@ -18,6 +18,50 @@ interface SaveManagerModalProps {
   onNotify: (msg: string) => void;
 }
 
+
+function formatSnapshotTitle(title: string, t: (key: string, vars?: any) => string): string {
+  if (!title) return title;
+  if (/^(?:Автоснимок после закрытия игры|Снимок после выхода из игры|Snapshot after exiting game|Snapshot after game exit)/i.test(title)) {
+    const timeMatch = title.match(/\((.*?)\)/);
+    const time = timeMatch ? ` (${timeMatch[1]})` : "";
+    return `${t("saveManager.autoExitSnapshot")}${time}`;
+  }
+  if (/^(?:Периодический снимок|Periodic snapshot)/i.test(title)) {
+    const timeMatch = title.match(/\((.*?)\)/);
+    const time = timeMatch ? ` (${timeMatch[1]})` : "";
+    return `${t("saveManager.periodicSnapshot")}${time}`;
+  }
+  if (/^(?:Автосохранение перед переключением|Резервная копия перед переключением|Pre-switch safety snapshot|Pre-switch backup)/i.test(title)) {
+    const timeMatch = title.match(/\((.*?)\)/);
+    const time = timeMatch ? ` (${timeMatch[1]})` : "";
+    return `${t("saveManager.preSwitchBackup")}${time}`;
+  }
+  if (/^(?:Автобэкап перед восстановлением из облака|Pre-cloud restore backup)/i.test(title)) {
+    return t("saveManager.preCloudRestoreBackup");
+  }
+  if (/^(?:Облако|Cloud):\s*(.*)/i.test(title)) {
+    const m = title.match(/^(?:Облако|Cloud):\s*(.*)/i);
+    return t("saveManager.cloudSnapshot", { file: m ? m[1] : "" });
+  }
+  return title;
+}
+
+function formatSnapshotNote(note: string | undefined, t: (key: string, vars?: any) => string): string {
+  if (!note) return "";
+  if (/Автоматическое сохранение при закрытии игры|Automatic save on game exit|Automatic save upon game exit/i.test(note)) {
+    return t("saveManager.autoExitDesc");
+  }
+  if (/Синхронизация по расписанию|Scheduled sync|Scheduled backup/i.test(note)) {
+    const intervalMatch = note.match(/(\d+)/);
+    const interval = intervalMatch ? intervalMatch[1] : "15";
+    return t("saveManager.periodicDesc", { interval });
+  }
+  if (/Автоматический снимок безопасности|Автоматический снимок основы|Automatic safety snapshot|Automatic baseline snapshot/i.test(note)) {
+    return t("saveManager.preSwitchDesc");
+  }
+  return note;
+}
+
 function formatBytes(bytes?: number): string {
   if (!bytes || bytes === 0) return "0 B";
   if (bytes > 1024 * 1024 * 1024) return `${(bytes / (1024 * 1024 * 1024)).toFixed(1)} GB`;
@@ -1420,7 +1464,7 @@ export const SaveManagerModal = memo(function SaveManagerModal({
                                 <>
                                   <span>•</span>
                                   <span
-                                    title={snap.note}
+                                    title={formatSnapshotNote(snap.note, t)}
                                     style={{
                                       fontStyle: "italic",
                                       opacity: 0.85,
@@ -1432,7 +1476,7 @@ export const SaveManagerModal = memo(function SaveManagerModal({
                                       verticalAlign: "bottom",
                                     }}
                                   >
-                                    {snap.note}
+                                    {formatSnapshotNote(snap.note, t)}
                                   </span>
                                 </>
                               )}
@@ -1866,7 +1910,7 @@ export const SaveManagerModal = memo(function SaveManagerModal({
               <div>
                 <h3 style={{ fontSize: 17, fontWeight: 800 }}>{t("saveManager.confirmApplySnapshotTitle")}</h3>
                 <p style={{ fontSize: 13, color: "var(--md-sys-color-on-surface-variant)" }}>
-                  {restoringSnap.title}
+                  {formatSnapshotTitle(restoringSnap.title, t)}
                 </p>
               </div>
             </div>
@@ -2111,7 +2155,7 @@ export const SaveManagerModal = memo(function SaveManagerModal({
                     whiteSpace: "nowrap",
                   }}
                 >
-                  {confirmingDeleteSnap.title}
+                  {formatSnapshotTitle(confirmingDeleteSnap.title, t)}
                 </p>
               </div>
             </div>

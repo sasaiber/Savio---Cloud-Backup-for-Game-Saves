@@ -1,6 +1,6 @@
 import { memo, useMemo, useState } from "react";
 import { motion } from "motion/react";
-import { shapeRadii, blendRadii, pathFromRadii, type ShapeName } from "../theme/shapes";
+import { shapeRadii, pathFromRadii, type ShapeName } from "../theme/shapes";
 import { springs } from "../theme/motion";
 
 interface ExpressiveShapeProps {
@@ -28,10 +28,6 @@ export const ExpressiveShape = memo(function ExpressiveShape({
   // Compute SVG paths for initial and target shape
   const dInitial = useMemo(() => pathFromRadii(initialRadii, size), [initialRadii, size]);
   const dTarget = useMemo(() => pathFromRadii(targetRadii, size), [targetRadii, size]);
-  const dMid = useMemo(
-    () => pathFromRadii(blendRadii(initialRadii, targetRadii, 0.5), size),
-    [initialRadii, targetRadii, size]
-  );
 
   return (
     <motion.div
@@ -57,8 +53,9 @@ export const ExpressiveShape = memo(function ExpressiveShape({
         style={{ position: "absolute", top: 0, left: 0 }}
       >
         <motion.path
+          initial={false}
           d={hovered ? dTarget : dInitial}
-          animate={{ d: hovered ? [dInitial, dMid, dTarget] : [dTarget, dMid, dInitial] }}
+          animate={{ d: hovered ? dTarget : dInitial }}
           transition={springs.spatial}
           fill={fill}
         />
